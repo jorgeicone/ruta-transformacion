@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa de Marca Personal - Dashboard Ejecutivo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #F7B801;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --success: #06D6A0;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-warm: linear-gradient(135deg, #FA8BFF 0%, #2BD2FF 52%, #2BFF88 90%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.15;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--primary) 2px, transparent 2px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gradient-warm);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+        }
+
+        /* Vision Section */
+        .vision-box {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.15) 0%, rgba(0, 78, 137, 0.15) 100%);
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .vision-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .vision-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .vision-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .vision-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .vision-item h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        /* Stats Overview */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease calc(0.1s * var(--index)) both;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.3);
+        }
+
+        .stat-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-warm);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            margin: 3rem 0;
+        }
+
+        .timeline-header {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: var(--gradient-warm);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .month-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .month-card {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(0, 78, 137, 0.1) 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease calc(0.1s * var(--index)) both;
+        }
+
+        .month-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .month-card:hover::before {
+            opacity: 1;
+        }
+
+        .month-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(255, 107, 53, 0.4);
+        }
+
+        .month-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--primary);
+            opacity: 0.3;
+            position: absolute;
+            top: -10px;
+            right: 20px;
+        }
+
+        .month-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .month-subtitle {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .session-list {
+            list-style: none;
+        }
+
+        .session-item {
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border-left: 3px solid var(--success);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .session-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+        }
+
+        .session-number {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+
+        /* Deliverables */
+        .deliverables {
+            background: linear-gradient(135deg, rgba(6, 214, 160, 0.1) 0%, rgba(247, 184, 1, 0.1) 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            border: 2px solid rgba(6, 214, 160, 0.3);
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .deliverables h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            color: var(--success);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .deliverables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .deliverable-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--success);
+            transition: all 0.3s ease;
+        }
+
+        .deliverable-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+        }
+
+        .deliverable-item::before {
+            content: '✓';
+            color: var(--success);
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            margin: 4rem 0;
+            padding: 3rem;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2) 0%, rgba(0, 78, 137, 0.2) 100%);
+            border-radius: 20px;
+            border: 2px solid var(--primary);
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .cta-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--gradient-warm);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-text {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.5rem 3rem;
+            background: var(--gradient-warm);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.6);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .month-card {
+                padding: 1.5rem;
+            }
+
+            .profile-img {
+                width: 80px;
+                height: 80px;
+            }
+
+            .logo-section {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo-section">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='58' fill='%23FF6B35' opacity='0.2'/%3E%3Ccircle cx='60' cy='60' r='50' fill='%23004E89' opacity='0.3'/%3E%3Cpath d='M60 20 L80 40 L60 60 L40 40 Z' fill='%23F7B801'/%3E%3Ccircle cx='60' cy='70' r='15' fill='%2306D6A0'/%3E%3C/svg%3E" alt="Logo" class="profile-img">
+            </div>
+            <h1>Programa de Escalamiento Profesional</h1>
+            <p class="subtitle">Transformación de Marca Personal en 6 Meses</p>
+        </header>
+
+        <!-- Vision 2046 -->
+        <div class="vision-box">
+            <h2 class="vision-title">🎯 Visión 2046</h2>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; margin-bottom: 1rem;">Tu camino hacia convertirte en referente de la industria</p>
+            <div class="vision-items">
+                <div class="vision-item">
+                    <h4>🏢 Empresario</h4>
+                    <p>Industria de Turismo Deportivo y Servicios</p>
+                </div>
+                <div class="vision-item">
+                    <h4>🌍 Consultor</h4>
+                    <p>Desarrollo Social y Territorial</p>
+                </div>
+                <div class="vision-item">
+                    <h4>🏛️ Político Activo</h4>
+                    <p>Impacto en Política Pública</p>
+                </div>
+                <div class="vision-item">
+                    <h4>👨‍🏫 Profesor</h4>
+                    <p>Emprendimiento e Innovación</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card" style="--index: 1">
+                <div class="stat-number">6</div>
+                <div class="stat-label">Meses</div>
+            </div>
+            <div class="stat-card" style="--index: 2">
+                <div class="stat-number">24</div>
+                <div class="stat-label">Sesiones</div>
+            </div>
+            <div class="stat-card" style="--index: 3">
+                <div class="stat-number">8</div>
+                <div class="stat-label">Entregables</div>
+            </div>
+            <div class="stat-card" style="--index: 4">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Impacto</div>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline">
+            <h2 class="timeline-header">Ruta de Transformación</h2>
+
+            <div class="month-container">
+                <div class="month-card" style="--index: 1">
+                    <span class="month-number">01</span>
+                    <h3 class="month-title">Fundamentos</h3>
+                    <p class="month-subtitle">Diagnóstico</p>
+                    <ul class="session-list">
+                        <li class="session-item">
+                            <div class="session-number">Sesión 1</div>
+                            <div>Evaluación de Punto de Partida</div>
+                        </li>
+                        <li class="session-item">
+                            <div class="session-number">Sesión 2</div>
+                            <div>Definición de Propuesta de Valor</div>
+                        </li>
+                        <li class="session-item">
+                            <div class="session-number">Sesión 3</div>
+                            <div>Arquitectura de Marca Personal</div>
+                        </li>
+                        <li class="session-item">
+                            <div class="session-number">Sesión 4</div>
+                            <div>Estrategia de Visibilidad Inicial</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="month-card" style="--index: 2">
+                    <span class="month-number">02</span>
+                    <h3 class="month-title">Posicionamiento</h3>
+                    <p class="month-subtitle">Como Experto</p>
+                    <ul class="session-list">
+                        <li class="session-item">
+                            <div class="session-number">Sesión 5</div>
+                            <div>Creación de Contenido de Valor</div>
+                        </li>
+                        <li class="session-item">
+                            <div class="session-number">Sesión 6</div>
+                            <div>LinkedIn como Plataforma Principal</div>
+                        </li>
+                        <li class="session-item">
+                            <div class="session-number">Sesión 7</div>
+                            <div>Desarrollo de Thought Leadership</div>
+                        </li>
+                        <li class="session-item">
+                            <div class="session-number">Sesión 8</div>
+                            <div>Primeras Oportunidades de Visibilidad</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="month-card" style="--index: 3">
+                    <span class="month-number">03</span>
+                    <h3 class="month-title">Monetización</h3>
+                    <p class="month-subtitle">Oferta de Servicios</p>
+                    <ul class="session-list">
+                        <li class="session-item">
+                            <div class="session-number">Sesión 9</div>
+                            <div>Diseño de Oferta de Consultoría</div>
+                        </li>
+                        <li class="session-item">
+                            <div class="session-number">Sesión 10</div>
+                            <div>Sistema de Generación de Leads</div>
+                        </li>
+                        <li class="session-item">
+                            <div class="session-number">Sesión 11</div>
+                            <div>Ventas Consultivas</div>
+                        </li>
+                        <li class="session-item">
+                            <div class="session-number">Sesión 12</div>
+                            <div>Casos de Éxito como Activo</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="month-card" style="--index: 4">
+                    <span class="month-number">04</span>
+                    <h3 class="month-title">Expansión</h3>
+                    <p class="month-subtitle">Networking Estratégico</p>
+                    <ul class="session-list">
+                        <li class="session-item">
+                            <div class="session-number">Sesión 13</div>
+                            <div>Networking de Alto Impacto</div>
+                        </li>
+                        <li class="session-item">
+                            <div class="session-number">Sesión 14</div>
+                            <div>Speaking y Conferencias</div>
+                        </li>
+                        <li class="session-item">
+                            <div class="session-number">Sesión 15</div>
+                            <div>Medios y Relaciones Públicas</div>
+                        </li>
+                        <li class="session-item">
+                            <div class="session-number">Sesión 16</div>
+                            <div>Construcción de Comunidad</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="month-card" style="--index: 5">
+                    <span class="month-number">05</span>
+                    <h3 class="month-title">Escalamiento</h3>
+                    <p class="month-subtitle">Política Activa</p>
+                    <ul class="session-list">
+                        <li class="session-item">
+                            <div class="session-number">Sesión 17</div>
+                            <div>Influencia en Política Pública</div>
+                        </li>
+                        <li class="session-item">
+                            <div class="session-number">Sesión 18</div>
+                            <div>Productos de Conocimiento Escalables</div>
+                        </li>
+                        <li class="session-item">
+                            <div class="session-number">Sesión 19</div>
+                            <div>Colaboraciones Estratégicas</div>
+                        </li>
+                        <li class="session-item">
+                            <div class="session-number">Sesión 20</div>
+                            <div>Gestión de Reputación</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="month-card" style="--index: 6">
+                    <span class="month-number">06</span>
+                    <h3 class="month-title">Consolidación</h3>
+                    <p class="month-subtitle">Proyección Futuro</p>
+                    <ul class="session-list">
+                        <li class="session-item">
+                            <div class="session-number">Sesión 21</div>
+                            <div>Análisis de Resultados 6 Meses</div>
+                        </li>
+                        <li class="session-item">
+                            <div class="session-number">Sesión 22</div>
+                            <div>Optimización de Sistemas</div>
+                        </li>
+                        <li class="session-item">
+                            <div class="session-number">Sesión 23</div>
+                            <div>Plan Estratégico 12-24 Meses</div>
+                        </li>
+                        <li class="session-item">
+                            <div class="session-number">Sesión 24</div>
+                            <div>Cierre y Próximos Pasos</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deliverables -->
+        <div class="deliverables">
+            <h3>📦 Entregables del Programa</h3>
+            <div class="deliverables-grid">
+                <div class="deliverable-item">Documento de Propuesta de Valor Personal</div>
+                <div class="deliverable-item">Perfil LinkedIn Optimizado</div>
+                <div class="deliverable-item">Calendario Editorial 6 Meses</div>
+                <div class="deliverable-item">Portfolio de Casos de Éxito</div>
+                <div class="deliverable-item">Oferta de Servicios Estructurada</div>
+                <div class="deliverable-item">Sistema de Generación de Leads</div>
+                <div class="deliverable-item">Presentación Profesional Speaker</div>
+                <div class="deliverable-item">Plan Estratégico 24 Meses</div>
+            </div>
+        </div>
+
+        <!-- Perception Goals -->
+        <div class="vision-box">
+            <h2 class="vision-title">🎭 Cómo Quieres que te Vean</h2>
+            <div class="vision-items">
+                <div class="vision-item">
+                    <h4>💎 Confiable</h4>
+                    <p>Generando credibilidad a través de tu experiencia y casos de éxito</p>
+                </div>
+                <div class="vision-item">
+                    <h4>🛡️ Seguro</h4>
+                    <p>Proyectando autoridad y conocimiento en tus áreas de expertise</p>
+                </div>
+                <div class="vision-item">
+                    <h4>🤝 Familiar</h4>
+                    <p>Construyendo cercanía y conexión genuina con tu audiencia</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section">
+            <h2 class="cta-title">¿Listo para Transformar tu Marca Personal?</h2>
+            <p class="cta-text">Construyamos juntos el camino hacia tu visión 2046</p>
+            <a href="#contacto" class="cta-button">Comenzar Ahora</a>
+        </div>
+
+        <footer>
+            <p>© 2026 Programa de Marca Personal & Escalamiento Profesional</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Diseñado para transformar profesionales en referentes de industria</p>
+        </footer>
+    </div>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.month-card, .stat-card, .vision-box').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
